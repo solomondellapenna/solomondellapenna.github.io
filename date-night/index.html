@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1714" media="(prefers-color-scheme: dark)">
+  <title>Date Night Deals</title>
+  <meta name="claude:search" content="A mobile-friendly restaurant explorer for couples. Browse well-rated restaurants by day of the week, see each place's nightly specials and happy hours, filter by cuisine, rating, distance and price, sort, and mark places as want-to-try or visited with ratings and notes. Warm, card-based look with dark mode.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#list">Skip to restaurants</a>
+
+  <header class="top">
+    <div class="top-row">
+      <h1>Date Night <span>Deals</span></h1>
+      <button id="surprise" class="btn primary" type="button">🎲 Surprise us</button>
+    </div>
+    <div id="sample-banner" class="banner" role="note" hidden>Sample data — the deals shown here are <strong>made up</strong>, for development only.</div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search name or cuisine" aria-label="Search by name or cuisine" autocomplete="off" enterkeyhint="search">
+    </div>
+  </header>
+  <div class="tabs-wrap"><div id="tabs" class="tabs" role="tablist" aria-label="Day of the week"></div></div>
+
+  <section class="controls" aria-label="Filters">
+    <div class="chips-row" id="quick" role="group" aria-label="Quick filters">
+      <button type="button" class="chip toggle" data-toggle="now" aria-pressed="false">⏱ Now</button>
+      <button type="button" class="chip toggle" data-toggle="openNow" aria-pressed="false">Open now</button>
+      <button type="button" class="chip toggle" data-toggle="hasDeals" aria-pressed="true">Has deals</button>
+      <button type="button" class="chip toggle" data-toggle="hideChains" aria-pressed="true">Hide chains</button>
+      <button type="button" class="chip toggle" data-toggle="notVisited" aria-pressed="false">Not visited yet</button>
+    </div>
+
+    <div class="chips-row" id="lists" role="group" aria-label="My lists">
+      <button type="button" class="chip pill" data-list="all" aria-pressed="true">All</button>
+      <button type="button" class="chip pill" data-list="want" aria-pressed="false">♥ Wishlist <span class="n" data-count="want"></span></button>
+      <button type="button" class="chip pill" data-list="been" aria-pressed="false">✓ Visited <span class="n" data-count="been"></span></button>
+      <button type="button" class="chip pill" data-list="hidden" aria-pressed="false">Hidden <span class="n" data-count="hidden"></span></button>
+    </div>
+
+    <div class="row">
+      <label class="field inline"><span>Sort</span>
+        <select id="sort"></select>
+      </label>
+      <button id="reroll" class="btn small" type="button" hidden>🔀 Re-roll</button>
+      <button id="filters-toggle" class="btn small" type="button" aria-expanded="false" aria-controls="filters-panel">Filters <span id="filters-count" class="n"></span></button>
+    </div>
+
+    <div id="filters-panel" class="panel" hidden>
+      <div class="grid">
+        <label class="field"><span>Deal type</span><select id="category"></select></label>
+        <label class="field"><span>Min rating</span>
+          <select id="minRating">
+            <option value="0">Any</option><option value="3.5">3.5+</option><option value="4">4.0+</option>
+            <option value="4.3">4.3+</option><option value="4.5">4.5+</option><option value="4.7">4.7+</option>
+          </select></label>
+        <label class="field"><span>Max distance</span>
+          <select id="maxDist">
+            <option value="0">Any</option><option value="1">1 mi</option><option value="2">2 mi</option>
+            <option value="3">3 mi</option><option value="4">4 mi</option><option value="5">5 mi</option>
+          </select></label>
+        <div class="field"><span id="lbl-price">Price</span>
+          <div class="chips-row wrap" role="group" aria-labelledby="lbl-price" id="prices">
+            <button type="button" class="chip choice" data-price="1" aria-pressed="false" aria-label="$ (inexpensive)">$</button>
+            <button type="button" class="chip choice" data-price="2" aria-pressed="false" aria-label="$$ (moderate)">$$</button>
+            <button type="button" class="chip choice" data-price="3" aria-pressed="false" aria-label="$$$ (expensive)">$$$</button>
+            <button type="button" class="chip choice" data-price="4" aria-pressed="false" aria-label="$$$$ (very expensive)">$$$$</button>
+          </div></div>
+        <div class="field wide"><span id="lbl-applies">Deals for</span>
+          <div class="seg" role="group" aria-labelledby="lbl-applies" id="applies">
+            <button type="button" data-applies="" aria-pressed="true">Any</button>
+            <button type="button" data-applies="food" aria-pressed="false">Food</button>
+            <button type="button" data-applies="drinks" aria-pressed="false">Drinks</button>
+          </div></div>
+      </div>
+      <details class="cuisine-box">
+        <summary>Cuisine <span id="cuisine-count" class="n"></span></summary>
+        <div id="cuisine-chips" class="chips-row wrap"></div>
+      </details>
+      <button id="reset" class="btn small ghost" type="button">Reset filters</button>
+    </div>
+  </section>
+
+  <main>
+    <p id="summary" class="summary" role="status" aria-live="polite"></p>
+    <div id="list" class="list" tabindex="-1"></div>
+    <button id="more" class="btn wide-btn" type="button" hidden>Show more</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+
+  <footer id="footnote" class="footnote"></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
