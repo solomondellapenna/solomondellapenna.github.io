@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>YouPickBot: about this crawler</title>
+  <meta name="description" content="What YouPickBot is, how it behaves on restaurant websites, and how to opt out.">
+  <style>
+    :root { --bg: #fdfcfa; --fg: #23201d; --muted: #6a625b; --line: #e3ddd6; --code: #f2ede7; --link: #9a3412; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1a1816; --fg: #ece7e1; --muted: #a89f96; --line: #37322d; --code: #26221f; --link: #fdba74; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, sans-serif; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 1rem; }
+    h2 { font-size: 1.15rem; margin: 2.25rem 0 .5rem; }
+    a { color: var(--link); }
+    li { margin: .35rem 0; }
+    code, pre { font: .9em ui-monospace, Menlo, monospace; background: var(--code); border-radius: 4px; }
+    code { padding: .1em .3em; overflow-wrap: anywhere; }
+    pre { padding: .9rem 1rem; overflow-x: auto; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>About YouPickBot</h1>
+  <p>If you found this page in your website's logs, YouPickBot visited your site. It is the crawler for
+  YouPick, a small project building a guide to restaurant specials and happy hours in the Kansas City
+  area. It is in testing and there is no public app yet.</p>
+
+  <h2>What it reads</h2>
+  <p>Public pages on restaurants' own websites, and menus they link to, looking for recurring specials,
+  happy hours, opening hours and menu items. The text is processed by software, including a third-party AI
+  service, to pick out those details. It keeps a copy of the pages it reads so each special can be checked
+  against the source.</p>
+
+  <h2>How it behaves</h2>
+  <ul>
+    <li>It follows <code>robots.txt</code>.</li>
+    <li>It makes at most about one request per second to a site.</li>
+    <li>It does not log in, fill in forms, place orders or make reservations.</li>
+    <li>It stops if a site shows a bot check or a login page. It does not try to get around them.</li>
+    <li>It identifies itself on every request:</li>
+  </ul>
+  <pre>User-Agent: YouPickBot/0.1 (+https://solomondellapenna.github.io/youpick-crawler/)</pre>
+
+  <h2>How to opt out</h2>
+  <p>Either of these works:</p>
+  <ul>
+    <li><strong>Add this to your <code>robots.txt</code>.</strong> The crawler may use a saved copy of
+    that file for up to 24 hours.
+      <pre>User-agent: YouPickBot
+Disallow: /</pre></li>
+    <li><strong>Send an email</strong> to
+    <a href="mailto:solomondellapenna@gmail.com?subject=YouPickBot%20opt-out">solomondellapenna@gmail.com</a>
+    with your website's address. Your site will be added to a do-not-visit list. You can also ask for
+    the copies of your pages to be deleted.</li>
+  </ul>
+
+  <h2>Something wrong?</h2>
+  <p>If the crawler is causing trouble or has your details wrong, email the same address with your
+  website's address and, if you have them, the log lines.</p>
+
+  <footer>Last updated December 23, 2026</footer>
+</main>
+</body>
+</html>
